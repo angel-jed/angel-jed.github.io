@@ -520,7 +520,7 @@
 
         <fieldset>
           <legend>شارمز الكي كابس</legend>
-          <p class="hint">شارمز معدنية قوطية مثبّتة مباشرة على الكي كابس (10 حبات بـ 5 ريال، أو 20 حبة بـ 10 ريال).</p>
+          <p class="hint">شارمز معدنية مثبّتة مباشرة على الكي كابس (5 بـ 3 ريال، 10 بـ 8 ريال، 15 بـ 13 ريال، 20 بـ 18 ريال).</p>
           <div class="opts" id="o-charms"></div>
         </fieldset>
 
@@ -608,8 +608,10 @@
 
     const CHARMS = [
       { name: "بدون زيادة", count: 0, p: 0, desc: "بدون شارمز إضافية على الكي كابس" },
-      { name: "10 حبات", count: 10, p: 5, desc: "شارمز موزعة على كي كابس الأطراف والزوايا" },
-      { name: "20 حبة", count: 20, p: 10, desc: "توزيع أوسع من الشارمز على كي كابس الكيبورد" }
+      { name: "5 حبات", count: 5, p: 3, desc: "5 شارمز واضحة مثبّتة على الكي كابس" },
+      { name: "10 حبات", count: 10, p: 8, desc: "10 شارمز موزعة بوضوح على الكي كابس" },
+      { name: "15 حبة", count: 15, p: 13, desc: "15 شارمز موزعة على كي كابس متعددة" },
+      { name: "20 حبة", count: 20, p: 18, desc: "20 شارمز بتوزيع أوسع على الكي كابس" }
     ];
 
     const state = { model: 0, board: 0, caps: 0, heart: 0, corner: 0, sword: 0, charms: 0 };
@@ -823,12 +825,25 @@
       `;
     }
 
+    const CHARM_KEYS_5 = new Set([
+      "0:0", "1:14", "2:15", "3:0", "5:9"
+    ]);
+
     const CHARM_KEYS_10 = new Set([
       "0:0", "0:14",
       "1:0", "1:13", "1:14",
       "2:15",
       "3:0", "3:15",
       "4:14",
+      "5:9"
+    ]);
+
+    const CHARM_KEYS_15 = new Set([
+      "0:0", "0:1", "0:14",
+      "1:0", "1:12", "1:13", "1:14",
+      "2:0", "2:14", "2:15",
+      "3:0", "3:15",
+      "4:0", "4:14",
       "5:9"
     ]);
 
@@ -841,31 +856,68 @@
       "5:0", "5:9"
     ]);
 
+    // 5 أشكال فقط من الصور المرسلة:
+    // 0: مرساة فضية معتّقة (صورة 1 أعلى)
+    // 1: قلب "my baby" أسود بحدود فضية وكف (صورة 2)
+    // 2: شكل طولي/أجنحة فضي لامع (صورة 1 أسفل / صورة 3)
+    // 3: جمجمة وعظام متقاطعة معدنية فضية (صورة 4)
+    // 4: قلب مفرّغ مزخرف فضي (صورة 5)
     function keyCharmSvg(cx, cy, idx) {
-      const f = "#dce2e8";
-      const s = "#4e5660";
-      const hi = "#ffffff";
-      const type = idx % 3;
+      const type = idx % 5;
       if (type === 0) {
-        return `<g transform="translate(${cx},${cy})">
-          <path d="M-9 -1.5 C-6 -5.5 -3 -3 -2 -1 C-3 1 -6 3 -9 -1.5 Z" fill="${f}" stroke="${s}" stroke-width="0.8"/>
-          <path d="M9 -1.5 C6 -5.5 3 -3 2 -1 C3 1 6 3 9 -1.5 Z" fill="${f}" stroke="${s}" stroke-width="0.8"/>
-          <path d="M0 -5.5 C4 -5.5 5.4 -1.2 0 5.8 C-5.4 -1.2 -4 -5.5 0 -5.5 Z" fill="${f}" stroke="${s}" stroke-width="0.9"/>
-          <circle cx="0" cy="-1.2" r="1.4" fill="${s}"/>
-          <path d="M-0.6 -0.6 H0.6 V2.2 H-0.6 Z" fill="${s}"/>
+        return `<g transform="translate(${cx},${cy}) scale(1.25)">
+          <circle cx="0" cy="-7.2" r="2.2" fill="none" stroke="#dce2e8" stroke-width="1.5"/>
+          <line x1="0" y1="-5" x2="0" y2="6.2" stroke="#9aa3ad" stroke-width="2.3" stroke-linecap="round"/>
+          <line x1="-4.5" y1="-2.2" x2="4.5" y2="-2.2" stroke="#b8c0c8" stroke-width="2" stroke-linecap="round"/>
+          <path d="M-7.5 1.8 C-7.5 6.8 -3.5 8.5 0 8.5 C3.5 8.5 7.5 6.8 7.5 1.8" fill="none" stroke="#b8c0c8" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="-7.5,1.2 -9.5,3.8 -5.4,3.4" fill="#dce2e8" stroke="#3c424a" stroke-width="0.6"/>
+          <polygon points="7.5,1.2 9.5,3.8 5.4,3.4" fill="#dce2e8" stroke="#3c424a" stroke-width="0.6"/>
+          <polygon points="0,7.2 -2.2,9.8 2.2,9.8" fill="#dce2e8" stroke="#3c424a" stroke-width="0.6"/>
         </g>`;
       }
       if (type === 1) {
-        return `<g transform="translate(${cx},${cy})">
-          <path d="M0 -6.8 C3.2 -3 7.5 -4 8.8 -1 C5.2 0.2 4.2 1.8 7.8 4.8 C3.6 4.2 2 2.6 1.2 6.8 L0 2.5 L-1.2 6.8 C-2 2.6 -3.6 4.2 -7.8 4.8 C-4.2 1.8 -5.2 0.2 -8.8 -1 C-7.5 -4 -3.2 -3 0 -6.8 Z" fill="${f}" stroke="${s}" stroke-width="0.85"/>
-          <circle cx="0" cy="-0.6" r="1.4" fill="${hi}" stroke="${s}" stroke-width="0.6"/>
+        return `<g transform="translate(${cx},${cy}) scale(1.22)">
+          <path d="M0 8.2 C-1.5 7.1 -9.5 1.8 -9.5 -4.2 C-9.5 -7.5 -6.8 -9.5 -4.2 -9.5 C-2.2 -9.5 -0.8 -8.4 0 -6.9 C0.8 -8.4 2.2 -9.5 4.2 -9.5 C6.8 -9.5 9.5 -7.5 9.5 -4.2 C9.5 1.8 1.5 7.1 0 8.2 Z" fill="#17171c" stroke="#e4e9f0" stroke-width="1.5"/>
+          <ellipse cx="0" cy="1.8" rx="2.6" ry="2" fill="#d5dce4"/>
+          <circle cx="-3.4" cy="-0.8" r="1.25" fill="#d5dce4"/>
+          <circle cx="-1.3" cy="-2.2" r="1.25" fill="#d5dce4"/>
+          <circle cx="1.3" cy="-2.2" r="1.25" fill="#d5dce4"/>
+          <circle cx="3.4" cy="-0.8" r="1.25" fill="#d5dce4"/>
+          <text x="-6.8" y="-3.4" font-size="3.6" font-weight="700" fill="#f3f6fa" transform="rotate(-24 -6.8 -3.4)">my</text>
+          <text x="1.8" y="3.2" font-size="3.5" font-weight="700" fill="#f3f6fa" transform="rotate(35 1.8 3.2)">baby</text>
         </g>`;
       }
-      return `<g transform="translate(${cx},${cy})">
-        <circle cx="0" cy="-7" r="1.6" fill="none" stroke="${f}" stroke-width="1"/>
-        <rect x="-1.1" y="-5" width="2.2" height="4" rx="0.8" fill="${f}" stroke="${s}" stroke-width="0.7"/>
-        <path d="M-5.5 -1.5 L5.5 -1.5 L4.2 0.5 L0 0.2 L-4.2 0.5 Z" fill="${f}" stroke="${s}" stroke-width="0.75"/>
-        <polygon points="-1.2,0.5 1.2,0.5 0,7.5" fill="${f}" stroke="${s}" stroke-width="0.75"/>
+      if (type === 2) {
+        return `<g transform="translate(${cx},${cy}) scale(1.24)">
+          <path d="M-2.2 -8.5 C2.8 -6.5 4.8 -1.5 2.4 3.5 C0.8 6.8 -1.5 8.5 -3.6 9.2 C-2.2 6.8 -1.8 4.2 -3.5 1.5 C-5.4 -1.5 -4.8 -6 -2.2 -8.5 Z" fill="#e6ecf2" stroke="#4d5560" stroke-width="0.9"/>
+          <path d="M2.8 -7.5 C6.8 -4.5 7.4 1.2 4.2 5.6 C2.5 7.8 0.4 8.9 -1.2 9.4 C0.8 7.1 1.6 4.5 0.5 1.6 C-0.6 -1.3 0.2 -5.2 2.8 -7.5 Z" fill="#c7d0da" stroke="#4d5560" stroke-width="0.85"/>
+          <circle cx="-1.2" cy="-2.8" r="1.5" fill="#4d5560"/>
+        </g>`;
+      }
+      if (type === 3) {
+        return `<g transform="translate(${cx},${cy}) scale(1.24)">
+          <line x1="-8.2" y1="-6.5" x2="8.2" y2="6.5" stroke="#dce2e8" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="8.2" y1="-6.5" x2="-8.2" y2="6.5" stroke="#dce2e8" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="-8.6" cy="-7" r="1.5" fill="#e8edf2" stroke="#4a5058" stroke-width="0.6"/>
+          <circle cx="-8.6" cy="7" r="1.5" fill="#e8edf2" stroke="#4a5058" stroke-width="0.6"/>
+          <circle cx="8.6" cy="-7" r="1.5" fill="#e8edf2" stroke="#4a5058" stroke-width="0.6"/>
+          <circle cx="8.6" cy="7" r="1.5" fill="#e8edf2" stroke="#4a5058" stroke-width="0.6"/>
+          <path d="M-5.2 -1.2 C-5.2 -5.5 5.2 -5.5 5.2 -1.2 C5.2 1.2 3.4 2.4 2.8 3.2 L2.8 6.4 L-2.8 6.4 L-2.8 3.2 C-3.4 2.4 -5.2 1.2 -5.2 -1.2 Z" fill="#e5ebf1" stroke="#3c424a" stroke-width="0.95"/>
+          <circle cx="-2" cy="-0.6" r="1.5" fill="#1e2228"/>
+          <circle cx="2" cy="-0.6" r="1.5" fill="#1e2228"/>
+          <polygon points="0,0.8 -0.9,2.4 0.9,2.4" fill="#1e2228"/>
+          <line x1="-1.4" y1="4.8" x2="-1.4" y2="6.4" stroke="#3c424a" stroke-width="0.7"/>
+          <line x1="0" y1="4.8" x2="0" y2="6.4" stroke="#3c424a" stroke-width="0.7"/>
+          <line x1="1.4" y1="4.8" x2="1.4" y2="6.4" stroke="#3c424a" stroke-width="0.7"/>
+        </g>`;
+      }
+      return `<g transform="translate(${cx},${cy}) scale(1.24)">
+        <path d="M0 8.5 C-1.4 7.4 -9.2 2.2 -9.2 -3.6 C-9.2 -6.8 -6.6 -8.8 -4.1 -8.8 C-2.2 -8.8 -0.8 -7.8 0 -6.4 C0.8 -7.8 2.2 -8.8 4.1 -8.8 C6.6 -8.8 9.2 -6.8 9.2 -3.6 C9.2 2.2 1.4 7.4 0 8.5 Z" fill="none" stroke="#e4eaf0" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M0 8.5 C-1.4 7.4 -9.2 2.2 -9.2 -3.6 C-9.2 -6.8 -6.6 -8.8 -4.1 -8.8 C-2.2 -8.8 -0.8 -7.8 0 -6.4 C0.8 -7.8 2.2 -8.8 4.1 -8.8 C6.6 -8.8 9.2 -6.8 9.2 -3.6 C9.2 2.2 1.4 7.4 0 8.5 Z" fill="none" stroke="#48505a" stroke-width="0.65"/>
+        <path d="M0 5.4 C-0.8 4.7 -5.6 1.2 -5.6 -2.5 C-5.6 -4.5 -4 -5.8 -2.5 -5.8 C-1.3 -5.8 -0.5 -5.1 0 -4.1 C0.5 -5.1 1.3 -5.8 2.5 -5.8 C4 -5.8 5.6 -4.5 5.6 -2.5 C5.6 1.2 0.8 4.7 0 5.4 Z" fill="rgba(228,234,240,0.22)" stroke="#dce2e8" stroke-width="1.15"/>
+        <circle cx="0" cy="-9.4" r="1.4" fill="#e6ecf2" stroke="#48505a" stroke-width="0.6"/>
+        <circle cx="-6.8" cy="-7.2" r="1.3" fill="#e6ecf2" stroke="#48505a" stroke-width="0.6"/>
+        <circle cx="6.8" cy="-7.2" r="1.3" fill="#e6ecf2" stroke="#48505a" stroke-width="0.6"/>
       </g>`;
     }
 
@@ -889,7 +941,11 @@
       const board = BOARDS[state.board], heart = HEART[state.heart], corner = CORNER[state.corner], model = MODELS[state.model], sw = SWORD[state.sword], ch = CHARMS[state.charms];
       const caseW = cols * U + PAD * 2, caseH = nrows * U + PAD * 2;
       const W = caseW + M * 2, H = caseH + M * 2;
-      const activeCharmSet = ch.count === 10 ? CHARM_KEYS_10 : (ch.count === 20 ? CHARM_KEYS_20 : null);
+      let activeCharmSet = null;
+      if (ch.count === 5) activeCharmSet = CHARM_KEYS_5;
+      else if (ch.count === 10) activeCharmSet = CHARM_KEYS_10;
+      else if (ch.count === 15) activeCharmSet = CHARM_KEYS_15;
+      else if (ch.count === 20) activeCharmSet = CHARM_KEYS_20;
       let charmIdx = 0;
 
       let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="معاينة الكيبورد: ${model.label}، كيبورد ${board.name}">`;
