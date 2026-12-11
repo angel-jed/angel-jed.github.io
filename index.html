@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angel · كيبوردات AJAZZ AK820 مخصصة</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --surface-2: #1a2030;
+      --text: #f3f5f8;
+      --muted: #9aa3b8;
+      --accent: #a855f7;
+      --accent-2: #38bdf8;
+      --pink: #f472b6;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.11), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: var(--text);
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .preview-box {
+      background: #0e1118;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .total-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .total-price {
+      color: #d8b4fe;
+      font-size: 1.25rem;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+
+    .group {
+      margin-bottom: 20px;
+    }
+
+    .group-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .group-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .opt-btn.active {
+      background: rgba(168, 85, 247, 0.2);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    input[readonly] {
+      color: var(--muted);
+    }
+
+    ul.summary-list {
+      list-style: none;
+      margin: 12px 0 16px;
+    }
+
+    ul.summary-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.93rem;
+      color: #e5e7eb;
+    }
+
+    .wa-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #22c55e;
+      color: #07130b;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-radius: 12px;
+      margin-top: 12px;
+      transition: 0.15s ease;
+    }
+
+    .wa-btn:hover {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .footer-info {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+
+    .kb-mockup {
+      background: #171b26;
+      border: 2px solid #2c3448;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .kb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .screen-pill {
+      background: #090c12;
+      border: 1px solid var(--accent-2);
+      color: var(--accent-2);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    .keys-row {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .key {
+      height: 22px;
+      border-radius: 5px;
+      background: #283044;
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    .key.heart {
+      color: var(--pink);
+      font-weight: bold;
+    }
+
+    .space-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .space-key {
+      width: 58%;
+      height: 24px;
+      border-radius: 6px;
+      background: #333c54;
+      border: 1px solid rgba(255,255,255,0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Angel</div>
+      <div class="sub">كيبوردات <strong>AJAZZ AK820</strong> مخصصة · التوصيل داخل جدة</div>
+      <h1>اختر كيبوردك وزيّنه</h1>
+      <div class="sub">اختر الألوان والزينة، وشوف النتيجة قبل لا تطلب.</div>
+    </header>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <div class="preview-box">
+            <div class="kb-mockup" id="kbPreview">
+              <div class="kb-top">
+                <span id="previewTitle">AJAZZ AK820 بشاشة</span>
+                <span class="screen-pill" id="screenBadge">شاشة مفعلة</span>
+              </div>
+              <div class="keys-row">
+                <div class="key" id="c0">Q</div>
+                <div class="key" id="c1">W</div>
+                <div class="key" id="c2">E</div>
+                <div class="key heart" id="heartKey">♥</div>
+                <div class="key" id="c4">T</div>
+                <div class="key" id="c5">Y</div>
+                <div class="key" id="c6">U</div>
+                <div class="key" id="c7">I</div>
+              </div>
+              <div class="space-row">
+                <div class="space-key" id="spaceKey">SPACE</div>
+              </div>
+            </div>
+            <p class="note">المعاينة رسمة تقريبية، والمنتج الحقيقي ممكن يختلف شكله شوي.</p>
+          </div>
+
+          <div class="total-badge">
+            <span>الإجمالي</span>
+            <span class="total-price" id="totalPrice">380 ر.س</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="group">
+            <div class="group-title">الموديل</div>
+            <div class="group-desc">AJAZZ AK820 بشاشة السعر الأساسي · AJAZZ AK820 بدون شاشة أرخص بـ 50 ريال</div>
+            <div class="options" data-group="model">
+              <button type="button" class="opt-btn active" data-value="AJAZZ AK820 بشاشة" data-delta="0">AJAZZ AK820 بشاشة</button>
+              <button type="button" class="opt-btn" data-value="AJAZZ AK820 بدون شاشة" data-delta="-50">AJAZZ AK820 بدون شاشة (-50 ر.س)</button>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">لون الكيبورد</div>
+            <div class="options" data-group="color">
+              <button type="button" class="opt-btn active" data-value="أبيض" data-label="كيبورد أبيض" data-price="320">أبيض مع بنفسجي وأزرق فاتح 320 ر.س</button>
+              <button type="button" class="opt-btn" data-value="أسود" data-label="كيبورد أسود" data-price="350">أسود مع رمادي وأصفر 350 ر.س</button>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">الكي كابس</div>
+            <div class="group-desc">بدون تغيير يعني ألوان الكي كابس الأصلية زي ما تشوفها في المعاينة.</div>
+            <div class="options" data-group="keycaps">
+              <button type="button" class="opt-btn" data-value="بدون تغيير" data-price="0">بدون تغيير مشمول</button>
+              <button type="button" class="opt-btn active" data-value="أبيض" data-price="60">أبيض + 60 ر.س</button>
+              <button type="button" class="opt-btn" data-value="أسود" data-price="60">أسود + 60 ر.س</button>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">كي كابس القلب</div>
+            <div class="group-desc">مجموعة كي كابس على شكل قلب في منتصف الكيبورد.</div>
+            <div class="options" data-group="heart">
+              <button type="button" class="opt-btn" data-value="بدون" data-price="0">بدون</button>
+              <button type="button" class="opt-btn" data-value="أسود" data-price="0">أسود</button>
+              <button type="button" class="opt-btn" data-value="شفاف" data-price="0">شفاف</button>
+              <button type="button" class="opt-btn" data-value="أحمر" data-price="0">أحمر</button>
+              <button type="button" class="opt-btn active" data-value="وردي" data-price="0">وردي</button>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">زينة الزوايا</div>
+            <div class="group-desc">زينة معدنية في زوايا الكيبورد الأربع.</div>
+            <div class="options" data-group="corners">
+              <button type="button" class="opt-btn" data-value="بدون" data-price="0">بدون</button>
+              <button type="button" class="opt-btn" data-value="فضي" data-price="0">فضي</button>
+              <button type="button" class="opt-btn active" data-value="أسود" data-price="0">أسود</button>
+              <button type="button" class="opt-btn" data-value="ذهبي" data-price="0">ذهبي</button>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">سيف السبيس بار</div>
+            <div class="options" data-group="spacebar">
+              <button type="button" class="opt-btn" data-value="بدون" data-price="0">بدون</button>
+              <button type="button" class="opt-btn active" data-value="فضي" data-price="0">فضي</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="group-title">بيانات التوصيل</div>
+          <div class="field">
+            <label for="customerName">الاسم</label>
+            <input type="text" id="customerName" placeholder="اكتب اسمك" />
+          </div>
+          <div class="field">
+            <label for="customerLocation">الموقع (الحي أو وصف قريب)</label>
+            <input type="text" id="customerLocation" placeholder="مثال: حي الروضة / حي الفيحاء" />
+          </div>
+          <div class="field">
+            <label for="customerCity">المدينة</label>
+            <input type="text" id="customerCity" value="جدة" readonly />
+            <div class="note">جدة فقط</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>ملخص الطلب</h2>
+          <ul class="summary-list" id="summaryList"></ul>
+          <div class="total-badge">
+            <span>الإجمالي</span>
+            <span class="total-price" id="summaryTotal">380 ر.س</span>
+          </div>
+
+          <a id="whatsappLink" class="wa-btn" href="#" target="_blank" rel="noopener">
+            اطلب عبر واتساب
+          </a>
+
+          <p class="footer-info">
+            الزر يفتح واتساب برسالة جاهزة، وتضغط إرسال بنفسك. رقم التواصل: <strong>0597712732</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      model: "AJAZZ AK820 بشاشة",
+      modelDelta: 0,
+      color: "أبيض",
+      colorLabel: "كيبورد أبيض",
+      colorPrice: 320,
+      keycaps: "أبيض",
+      keycapsPrice: 60,
+      heart: "وردي",
+      corners: "أسود",
+      spacebar: "فضي"
+    };
+
+    function updateUI() {
+      const total = state.colorPrice + state.keycapsPrice + state.modelDelta;
+
+      document.getElementById("totalPrice").textContent = `${total} ر.س`;
+      document.getElementById("summaryTotal").textContent = `${total} ر.س`;
+      document.getElementById("previewTitle").textContent = state.model;
+
+      const badge = document.getElementById("screenBadge");
+      if (state.model.includes("بدون شاشة")) {
+        badge.textContent = "بدون شاشة";
+        badge.style.opacity = "0.65";
+      } else {
+        badge.textContent = "شاشة مفعلة";
+        badge.style.opacity = "1";
+      }
+
+      const kb = document.getElementById("kbPreview");
+      if (state.color === "أبيض") {
+        kb.style.background = "#1b1826";
+        kb.style.borderColor = "#a855f7";
+      } else {
+        kb.style.background = "#191a16";
+        kb.style.borderColor = "#eab308";
+      }
+
+      const heartKey = document.getElementById("heartKey");
+      const heartColors = {
+        "بدون": "#9aa3b8",
+        "أسود": "#cbd5e1",
+        "شفاف": "#7dd3fc",
+        "أحمر": "#f87171",
+        "وردي": "#f472b6"
+      };
+      heartKey.style.color = heartColors[state.heart] || "#f472b6";
+
+      const spaceKey = document.getElementById("spaceKey");
+      spaceKey.textContent = state.spacebar === "فضي" ? "SPACE · فضي" : "SPACE";
+
+      const keycapCostText = state.keycapsPrice > 0 ? `${state.keycapsPrice} ر.س` : "مشمول";
+      const items = [
+        `${state.model}، ${state.colorLabel} ${state.colorPrice} ر.س`,
+        `كي كابس ${state.keycaps} ${keycapCostText}`,
+        `كي كابس القلب ${state.heart} مشمول`,
+        `زينة الزوايا ${state.corners} مشمول`,
+        `سيف السبيس بار ${state.spacebar} مشمول`
+      ];
+
+      const listEl = document.getElementById("summaryList");
+      listEl.innerHTML = items.map(item => `<li>- ${item}</li>`).join("");
+
+      const nameVal = document.getElementById("customerName").value.trim() || "—";
+      const locVal = document.getElementById("customerLocation").value.trim() || "—";
+
+      const message =
+`طلب جديد من Angel
+
+الموديل: ${state.model}
+لون الكيبورد: ${state.color}
+الكي كابس: ${state.keycaps}
+كي كابس القلب: ${state.heart}
+زينة الزوايا: ${state.corners}
+سيف السبيس بار: ${state.spacebar}
+
+الإجمالي: ${total} ر.س
+الاسم: ${nameVal}
+الموقع: ${locVal}
+المدينة: جدة`;
+
+      const encoded = encodeURIComponent(message);
+      document.getElementById("whatsappLink").href = `https://wa.me/966597712732?text=${encoded}`;
+    }
+
+    document.querySelectorAll(".options").forEach(groupEl => {
+      const groupName = groupEl.dataset.group;
+      groupEl.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          groupEl.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const val = btn.dataset.value;
+          if (groupName === "model") {
+            state.model = val;
+            state.modelDelta = Number(btn.dataset.delta || 0);
+          } else if (groupName === "color") {
+            state.color = val;
+            state.colorLabel = btn.dataset.label || `كيبورد ${val}`;
+            state.colorPrice = Number(btn.dataset.price || 320);
+          } else if (groupName === "keycaps") {
+            state.keycaps = val;
+            state.keycapsPrice = Number(btn.dataset.price || 0);
+          } else if (groupName === "heart") {
+            state.heart = val;
+          } else if (groupName === "corners") {
+            state.corners = val;
+          } else if (groupName === "spacebar") {
+            state.spacebar = val;
+          }
+
+          updateUI();
+        });
+      });
+    });
+
+    document.getElementById("customerName").addEventListener("input", updateUI);
+    document.getElementById("customerLocation").addEventListener("input", updateUI);
+
+    updateUI();
+  </script>
+</body>
+</html>
