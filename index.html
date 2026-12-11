@@ -692,17 +692,24 @@
     };
 
     const CP = {
-      silver: { f: "#d3dae0", s: "#6f7a83" },
-      black: { f: "#16161a", s: "#9a9aa4" },
-      gold: { f: "#e2bb4e", s: "#7f5f14" }
+      silver: { f: "#cfd6dc", s: "#5a636c", hi: "#f8fafc", gem: "#1e2026" },
+      black: { f: "#26262c", s: "#7c7c88", hi: "#52525c", gem: "#09090b" },
+      gold: { f: "#e2bb4e", s: "#755510", hi: "#fff1b8", gem: "#2a1c08" }
     };
 
     function ornament(c) {
-      return `<path d="M3 30 V10 Q3 3 10 3 H30" fill="none" stroke="${c.s}" stroke-width="5.4" stroke-linecap="round"/>
-      <path d="M3 30 V10 Q3 3 10 3 H30" fill="none" stroke="${c.f}" stroke-width="3" stroke-linecap="round"/>
-      <path d="M9 9 Q19 9 19 15 Q19 20 14 20" fill="none" stroke="${c.s}" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M9 9 Q19 9 19 15 Q19 20 14 20" fill="none" stroke="${c.f}" stroke-width="1.6" stroke-linecap="round"/>
-      <circle cx="9" cy="9" r="3.8" fill="${c.f}" stroke="${c.s}" stroke-width="1"/><circle cx="9" cy="9" r="1.5" fill="#e0507d"/>`;
+      return `
+        <path d="M4.5 54 C3 46 3.5 39 5.5 35 C2.5 31 3 23 6 19 C3 15 3.5 7 7 5 C9 3.5 15 3 19 6 C23 3 31 2.5 35 5.5 C39 3.5 46 3 54 4.5 C50 8.5 43 9.5 38 7.5 C39.5 12 35 16 30 13.5 C27 11.5 22 12 18.5 15.5 C15 19 11.5 27 13.5 30 C16 35 12 39.5 7.5 38 C9.5 43 8.5 50 4.5 54 Z" fill="${c.f}" stroke="${c.s}" stroke-width="1.35" stroke-linejoin="round"/>
+        <path d="M6.5 47 C6 42 7.5 38 9 35 M47 6.5 C42 6 38 7.5 35 9 M11 26 C12 21 15 17 18.5 14 M26 11 C21 12 17 15 14 18.5" fill="none" stroke="${c.hi}" stroke-width="1.15" stroke-linecap="round"/>
+        <path d="M35 7.5 C38 7.5 40 10 38.5 12 C37.2 13.5 35 12.5 35.5 11" fill="none" stroke="${c.s}" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M7.5 35 C7.5 38 10 40 12 38.5 C13.5 37.2 12.5 35 11 35.5" fill="none" stroke="${c.s}" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M6.5 6.5 C11.5 5.8 16.5 8.5 18 13.5 C18.8 16.2 16.2 18.8 13.5 18 C8.5 16.5 5.8 11.5 6.5 6.5 Z" fill="${c.gem}" stroke="${c.s}" stroke-width="1.25"/>
+        <path d="M8.5 8.8 C11 8.4 13.2 9.6 14.2 11.8" fill="none" stroke="${c.hi}" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
+        <circle cx="5.2" cy="18.5" r="2.1" fill="${c.f}" stroke="${c.s}" stroke-width="1"/>
+        <circle cx="18.5" cy="5.2" r="2.1" fill="${c.f}" stroke="${c.s}" stroke-width="1"/>
+        <circle cx="4.8" cy="34.5" r="1.8" fill="${c.f}" stroke="${c.s}" stroke-width="0.9"/>
+        <circle cx="34.5" cy="4.8" r="1.8" fill="${c.f}" stroke="${c.s}" stroke-width="0.9"/>
+      `;
     }
 
     function sword(cx, cy, c) {
