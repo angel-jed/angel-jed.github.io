@@ -284,6 +284,21 @@
       border: 1.5px dashed var(--muted);
     }
 
+    .sword-preview {
+      width: 48px;
+      height: 28px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .sword-preview svg {
+      width: 48px;
+      height: 24px;
+      overflow: visible;
+    }
+
     .chips {
       display: flex;
       gap: 5px;
@@ -397,7 +412,7 @@
       border-radius: 12px;
       padding: 10px 12px;
       width: 100%;
-      min-height: 205px;
+      min-height: 220px;
       resize: vertical;
     }
 
@@ -499,7 +514,14 @@
 
         <fieldset>
           <legend>سيف السبيس بار</legend>
+          <p class="hint">اختر شكل السيف المعدني المثبّت على السبيس بار.</p>
           <div class="opts" id="o-sword"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>الشارمز على الأطراف</legend>
+          <p class="hint">زيادة شارمز موزعة على أطراف الكيبورد (10 حبات بـ 5 ريال، أو 20 حبة بـ 10 ريال).</p>
+          <div class="opts" id="o-charms"></div>
         </fieldset>
 
         <fieldset>
@@ -556,7 +578,7 @@
 
     const CAPS = [
       { name: "بدون تغيير", p: 0 },
-      { name: "أبيض", p: 60, chips: ["#f7f5f8"] },
+      { name: "أبيض", p: 60, chips: ["#ffffff", "#f1eff4"] },
       { name: "أسود", p: 60, chips: ["#2a2a2f"] }
     ];
 
@@ -576,14 +598,79 @@
     ];
 
     const SWORD = [
-      { name: "بدون", key: "none", p: 0, bg: NONE_BG },
-      { name: "فضي", key: "silver", p: 5, bg: "linear-gradient(135deg,#f4f6f8,#a9b2ba)" }
+      { name: "بدون", key: "none", p: 0 },
+      { name: "سيف 1 (مزخرف)", key: "s1", p: 5 },
+      { name: "سيف 2 (دائري)", key: "s2", p: 5 },
+      { name: "سيف 3 (منحني)", key: "s3", p: 5 },
+      { name: "سيف 4 (نجمي)", key: "s4", p: 5 },
+      { name: "سيف 5 (أجنحة)", key: "s5", p: 5 }
     ];
 
-    const state = { model: 0, board: 0, caps: 0, heart: 0, corner: 0, sword: 0 };
+    const CHARMS = [
+      { name: "بدون زيادة", count: 0, p: 0, desc: "بدون شارمز إضافية على الأطراف" },
+      { name: "10 حبات", count: 10, p: 5, desc: "موزعة على الأطراف العلوية والسفلية" },
+      { name: "20 حبة", count: 20, p: 10, desc: "توزيع كامل على أطراف الكيبورد" }
+    ];
+
+    const state = { model: 0, board: 0, caps: 0, heart: 0, corner: 0, sword: 0, charms: 0 };
     const $ = (s) => document.querySelector(s);
     const fmt = (n) => n.toLocaleString("en-US") + " ر.س";
     const boardPrice = (i) => BOARDS[i].base + MODELS[state.model].delta;
+
+    const CP = {
+      silver: { f: "#cfd6dc", s: "#5a636c", hi: "#f8fafc", gem: "#1e2026" },
+      black: { f: "#26262c", s: "#7c7c88", hi: "#52525c", gem: "#09090b" },
+      gold: { f: "#e2bb4e", s: "#755510", hi: "#fff1b8", gem: "#2a1c08" }
+    };
+
+    function swordGraphic(kind, cx, cy, scale) {
+      const sc = scale || 1;
+      const c = CP.silver;
+      let inner = "";
+      if (kind === "s1") {
+        inner = `
+          <circle cx="-27" cy="0" r="3.4" fill="none" stroke="${c.f}" stroke-width="1.4"/>
+          <rect x="-23" y="-2.2" width="14" height="4.4" rx="1.5" fill="${c.f}" stroke="${c.s}" stroke-width="0.7"/>
+          <path d="M-9 -6 C-5 -5 -3 -3 -1 -7 C0 -3 3 -3 7 -5 C5 -2 5 2 7 5 C3 3 0 3 -1 7 C-3 3 -5 5 -9 6 C-7 2 -7 -2 -9 -6 Z" fill="${c.f}" stroke="${c.s}" stroke-width="0.75"/>
+          <polygon points="-2,-2.2 44,-0.6 52,0 44,0.6 -2,2.2" fill="${c.f}" stroke="${c.s}" stroke-width="0.75"/>
+          <line x1="2" y1="0" x2="44" y2="0" stroke="${c.hi}" stroke-width="0.6" opacity="0.8"/>
+        `;
+      } else if (kind === "s2") {
+        inner = `
+          <circle cx="-27" cy="0" r="3.2" fill="none" stroke="${c.f}" stroke-width="1.4"/>
+          <rect x="-23" y="-2" width="14" height="4" rx="1.5" fill="${c.f}" stroke="${c.s}" stroke-width="0.7"/>
+          <path d="M-9 -7.5 C-2 -7.5 1 -4 1 0 C1 4 -2 7.5 -9 7.5 C-5 5 -4 2.5 -4 0 C-4 -2.5 -5 -5 -9 -7.5 Z" fill="${c.f}" stroke="${c.s}" stroke-width="0.75"/>
+          <circle cx="-4.5" cy="0" r="3.5" fill="${c.f}" stroke="${c.s}" stroke-width="0.75"/>
+          <circle cx="-4.5" cy="0" r="1.4" fill="${c.s}"/>
+          <polygon points="-1,-2.6 43,-0.7 52,0 43,0.7 -1,2.6" fill="${c.f}" stroke="${c.s}" stroke-width="0.75"/>
+        `;
+      } else if (kind === "s3") {
+        inner = `
+          <circle cx="-27" cy="-2" r="3.2" fill="none" stroke="${c.f}" stroke-width="1.4"/>
+          <path d="M-24 -2 C-16 -9 -6 -8 -2 -2" fill="none" stroke="${c.f}" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M-24 -2 C-16 -9 -6 -8 -2 -2" fill="none" stroke="${c.s}" stroke-width="0.65" stroke-linecap="round"/>
+          <line x1="-23" y1="-1" x2="-3" y2="1" stroke="${c.f}" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="-4" y="-4" width="3.5" height="8" rx="1.5" fill="${c.f}" stroke="${c.s}" stroke-width="0.7"/>
+          <polygon points="-1,-2 44,-0.5 52,0 44,0.5 -1,2" fill="${c.f}" stroke="${c.s}" stroke-width="0.75"/>
+        `;
+      } else if (kind === "s4") {
+        inner = `
+          <circle cx="-27" cy="0" r="3.2" fill="none" stroke="${c.f}" stroke-width="1.4"/>
+          <rect x="-23" y="-2" width="14" height="4" rx="1.5" fill="${c.f}" stroke="${c.s}" stroke-width="0.7"/>
+          <path d="M-9 -2 L-4 -3 L-2 -7.5 L0 -3 L7 -5 L3 0 L7 5 L0 3 L-2 7.5 L-4 3 L-9 2 Z" fill="${c.f}" stroke="${c.s}" stroke-width="0.75"/>
+          <polygon points="-1,-2.2 44,-0.5 52,0 44,0.5 -1,2.2" fill="${c.f}" stroke="${c.s}" stroke-width="0.75"/>
+        `;
+      } else if (kind === "s5") {
+        inner = `
+          <circle cx="-27" cy="0" r="3.2" fill="none" stroke="${c.f}" stroke-width="1.4"/>
+          <rect x="-23" y="-2" width="14" height="4" rx="1.5" fill="${c.f}" stroke="${c.s}" stroke-width="0.7"/>
+          <path d="M-9 -2 C-5 -3 -3 -8 2 -7 C0 -4 1 -2 4 -2 C1 0 1 0 4 2 C1 2 0 4 2 7 C-3 8 -5 3 -9 2 Z" fill="${c.f}" stroke="${c.s}" stroke-width="0.75"/>
+          <circle cx="-4.5" cy="0" r="1.8" fill="${c.s}"/>
+          <polygon points="-1,-2.3 44,-0.6 52,0 44,0.6 -1,2.3" fill="${c.f}" stroke="${c.s}" stroke-width="0.75"/>
+        `;
+      }
+      return `<g transform="translate(${cx},${cy}) scale(${sc})">${inner}</g>`;
+    }
 
     $("#o-model").innerHTML = MODELS.map((m, i) => `
       <label class="opt">
@@ -634,11 +721,41 @@
         </label>`).join("");
     }
 
+    function drawSwords() {
+      $("#o-sword").innerHTML = SWORD.map((sw, i) => {
+        const preview = sw.key === "none"
+          ? `<span class="dot none"></span>`
+          : `<span class="sword-preview"><svg viewBox="-32 -12 86 24">${swordGraphic(sw.key, 8, 0, 0.95)}</svg></span>`;
+        return `
+          <label class="opt">
+            <input type="radio" name="sword" value="${i}" ${i === state.sword ? "checked" : ""}>
+            <span class="card">
+              ${preview}
+              <span class="t">${sw.name}</span>
+              <span class="p">${sw.p ? "+ " + fmt(sw.p) : "مشمول"}</span>
+            </span>
+          </label>`;
+      }).join("");
+    }
+
+    function drawCharms() {
+      $("#o-charms").innerHTML = CHARMS.map((ch, i) => `
+        <label class="opt">
+          <input type="radio" name="charms" value="${i}" ${i === state.charms ? "checked" : ""}>
+          <span class="card">
+            <span class="t">${ch.name}</span>
+            <span class="d">${ch.desc}</span>
+            <span class="p">${ch.p ? "+ " + fmt(ch.p) : "مشمول"}</span>
+          </span>
+        </label>`).join("");
+    }
+
     drawBoards();
     drawCaps();
     dots("#o-heart", "heart", HEART, state.heart);
     dots("#o-corner", "corner", CORNER, state.corner);
-    dots("#o-sword", "sword", SWORD, state.sword);
+    drawSwords();
+    drawCharms();
 
     function rgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
     function hex(r) { return "#" + r.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join(""); }
@@ -659,7 +776,7 @@
     ];
 
     function keyStyle(r, it) {
-      if (state.caps === 1) return { c: it.role === "m" ? "#e8e3ec" : "#f7f5f8", i: "#8a8296" };
+      if (state.caps === 1) return { c: "#ffffff", i: "#9ea2aa", rim: "#e4e6eb" };
       if (state.caps === 2) return { c: it.role === "m" ? "#38383f" : "#2a2a2f", i: "#cfcbd6" };
       const l = it.l;
       const isF = r === 0 && /^F\d+$/.test(l);
@@ -691,12 +808,6 @@
       pink: { f: "rgba(246,181,204,.92)", s: "#d58aa8", d: "#b86a8a" }
     };
 
-    const CP = {
-      silver: { f: "#cfd6dc", s: "#5a636c", hi: "#f8fafc", gem: "#1e2026" },
-      black: { f: "#26262c", s: "#7c7c88", hi: "#52525c", gem: "#09090b" },
-      gold: { f: "#e2bb4e", s: "#755510", hi: "#fff1b8", gem: "#2a1c08" }
-    };
-
     function ornament(c) {
       return `
         <path d="M4.5 54 C3 46 3.5 39 5.5 35 C2.5 31 3 23 6 19 C3 15 3.5 7 7 5 C9 3.5 15 3 19 6 C23 3 31 2.5 35 5.5 C39 3.5 46 3 54 4.5 C50 8.5 43 9.5 38 7.5 C39.5 12 35 16 30 13.5 C27 11.5 22 12 18.5 15.5 C15 19 11.5 27 13.5 30 C16 35 12 39.5 7.5 38 C9.5 43 8.5 50 4.5 54 Z" fill="${c.f}" stroke="${c.s}" stroke-width="1.35" stroke-linejoin="round"/>
@@ -712,13 +823,52 @@
       `;
     }
 
-    function sword(cx, cy, c) {
-      let g = `<polygon points="${cx + 6},${cy - 2.4} ${cx + 60},${cy - 0.5} ${cx + 64},${cy} ${cx + 60},${cy + 0.5} ${cx + 6},${cy + 2.4}" fill="${c.f}" stroke="${c.s}" stroke-width=".7"/>`;
-      g += `<rect x="${cx - 20}" y="${cy - 2.6}" width="22" height="5.2" rx="2" fill="${c.f}" stroke="${c.s}" stroke-width=".6"/>`;
-      for (let i = 0; i < 7; i++) g += `<line x1="${cx - 19 + i * 3}" y1="${cy - 2.6}" x2="${cx - 17 + i * 3}" y2="${cy + 2.6}" stroke="${c.s}" stroke-width="1"/>`;
-      g += `<rect x="${cx + 2}" y="${cy - 8}" width="4" height="16" rx="2" fill="${c.f}" stroke="${c.s}" stroke-width=".7"/>`;
-      g += `<circle cx="${cx - 25}" cy="${cy}" r="4.6" fill="none" stroke="${c.s}" stroke-width="3"/><circle cx="${cx - 25}" cy="${cy}" r="4.6" fill="none" stroke="${c.f}" stroke-width="1.5"/>`;
-      return g;
+    function charmIcon(x, y, idx) {
+      const isPink = idx % 3 === 1;
+      const fill = isPink ? "#f5bfd5" : "#d8dfe6";
+      const stroke = isPink ? "#b86b8b" : "#626b74";
+      const shape = idx % 4;
+      if (shape === 0) {
+        return `<g transform="translate(${x},${y})">
+          <circle cx="0" cy="-5.5" r="1.7" fill="none" stroke="${stroke}" stroke-width="1"/>
+          <path d="M0 -3.5 C3 -2 4.5 1 0 5.5 C-4.5 1 -3 -2 0 -3.5 Z" fill="${fill}" stroke="${stroke}" stroke-width="0.9"/>
+        </g>`;
+      }
+      if (shape === 1) {
+        return `<g transform="translate(${x},${y})">
+          <path d="M0 -5.5 L1.6 -1.6 L5.5 0 L1.6 1.6 L0 5.5 L-1.6 1.6 L-5.5 0 L-1.6 -1.6 Z" fill="${fill}" stroke="${stroke}" stroke-width="0.9"/>
+        </g>`;
+      }
+      if (shape === 2) {
+        return `<g transform="translate(${x},${y})">
+          <path d="M-5 -2.5 C-2 -5 -1 0 0 0 C1 0 2 -5 5 -2.5 C3 0 3 0 5 2.5 C2 5 1 0 0 0 C-1 0 -2 5 -5 2.5 C-3 0 -3 0 -5 -2.5 Z" fill="${fill}" stroke="${stroke}" stroke-width="0.9"/>
+          <circle cx="0" cy="0" r="1.3" fill="${stroke}"/>
+        </g>`;
+      }
+      return `<g transform="translate(${x},${y})">
+        <path d="M-1.2 -5 H1.2 V-1.2 H5 V1.2 H1.2 V5 H-1.2 V1.2 H-5 V-1.2 H-1.2 Z" fill="${fill}" stroke="${stroke}" stroke-width="0.85"/>
+      </g>`;
+    }
+
+    function charmsLayer(caseW, caseH, PAD, count) {
+      if (!count) return "";
+      const pts = [];
+      const topXs = [72, 126, 180, 234, 288, 342, 396, 450, 504];
+      const botXs = [84, 146, 208, 270, 332, 394, 456, 512];
+      const leftYs = [62, 108, 154, 196];
+      const rightYs = [62, 108, 154, 196];
+
+      if (count === 10) {
+        [topXs[1], topXs[3], topXs[5], topXs[7]].forEach((x) => pts.push([x, 10]));
+        [botXs[1], botXs[3], botXs[5], botXs[7]].forEach((x) => pts.push([x, caseH - 10]));
+        pts.push([10, 96], [caseW - 10, 142]);
+      } else {
+        topXs.forEach((x) => pts.push([x, 10]));
+        botXs.forEach((x) => pts.push([x, caseH - 10]));
+        pts.push([10, leftYs[1]], [10, leftYs[2]], [caseW - 10, rightYs[1]], [caseW - 10, rightYs[2]]);
+      }
+
+      return `<g>${pts.slice(0, count).map((p, i) => charmIcon(p[0], p[1], i)).join("")}</g>`;
     }
 
     function heartKey(kx, y, kww, U, kind) {
@@ -731,13 +881,14 @@
     }
 
     function keyCap(kx, y, kww, U, st) {
+      const border = st.rim || shade(st.c, -0.14);
       return `<rect x="${kx}" y="${y + 3}" width="${kww}" height="${U - 4}" rx="5" fill="${shade(st.c, -0.32)}"/>
-      <rect x="${kx}" y="${y + 1}" width="${kww}" height="${U - 5}" rx="5" fill="${st.c}" stroke="${shade(st.c, -0.14)}" stroke-width=".6"/>`;
+      <rect x="${kx}" y="${y + 1}" width="${kww}" height="${U - 5}" rx="5" fill="${st.c}" stroke="${border}" stroke-width=".75"/>`;
     }
 
     function drawKeyboard() {
       const U = 34, PAD = 22, M = 12, cols = 16, nrows = 6;
-      const board = BOARDS[state.board], heart = HEART[state.heart], corner = CORNER[state.corner], model = MODELS[state.model], sw = SWORD[state.sword];
+      const board = BOARDS[state.board], heart = HEART[state.heart], corner = CORNER[state.corner], model = MODELS[state.model], sw = SWORD[state.sword], ch = CHARMS[state.charms];
       const caseW = cols * U + PAD * 2, caseH = nrows * U + PAD * 2;
       const W = caseW + M * 2, H = caseH + M * 2;
 
@@ -774,7 +925,7 @@
           const st = keyStyle(r, it);
           s += keyCap(kx, y, kww, U, st);
           if (it.space) {
-            if (sw.key === "silver") s += sword(kx + kww / 2 - 17, y + 1 + (U - 5) / 2, CP.silver);
+            if (sw.key !== "none") s += swordGraphic(sw.key, kx + kww / 2 - 12, y + 1 + (U - 5) / 2, 0.92);
           } else if (it.l) {
             const single = it.l.length === 1;
             const arrow = "↑↓←→".includes(it.l) && single;
@@ -784,6 +935,8 @@
           x += kw;
         });
       });
+
+      s += charmsLayer(caseW, caseH, PAD, ch.count);
 
       if (corner.key !== "none") {
         const cc = CP[corner.key];
@@ -797,14 +950,15 @@
     }
 
     function compute() {
-      const board = BOARDS[state.board], caps = CAPS[state.caps], heart = HEART[state.heart], corner = CORNER[state.corner], model = MODELS[state.model], sw = SWORD[state.sword];
+      const board = BOARDS[state.board], caps = CAPS[state.caps], heart = HEART[state.heart], corner = CORNER[state.corner], model = MODELS[state.model], sw = SWORD[state.sword], ch = CHARMS[state.charms];
       const lines = [["AJAZZ AK820 " + model.label + "، كيبورد " + board.name, boardPrice(state.board)]];
       if (state.caps) lines.push(["كي كابس " + caps.name, caps.p]);
       if (state.heart) lines.push(["كي كابس القلب " + heart.name, heart.p]);
       if (state.corner) lines.push(["زينة الزوايا " + corner.name, corner.p]);
-      if (state.sword) lines.push(["سيف السبيس بار " + sw.name, sw.p]);
+      if (state.sword) lines.push(["سيف السبيس بار (" + sw.name + ")", sw.p]);
+      if (state.charms) lines.push(["شارمز الأطراف (" + ch.name + ")", ch.p]);
       const total = lines.reduce((a, l) => a + l[1], 0);
-      return { board, caps, heart, corner, model, sw, lines, total };
+      return { board, caps, heart, corner, model, sw, ch, lines, total };
     }
 
     function orderText(c) {
@@ -818,6 +972,7 @@
         "كي كابس القلب: " + c.heart.name,
         "زينة الزوايا: " + c.corner.name,
         "سيف السبيس بار: " + c.sw.name,
+        "شارمز الأطراف: " + c.ch.name,
         "",
         "الإجمالي: " + fmt(c.total),
         "الاسم: " + (name || "—"),
@@ -845,6 +1000,7 @@
       else if (t.name === "heart") state.heart = +t.value;
       else if (t.name === "corner") state.corner = +t.value;
       else if (t.name === "sword") state.sword = +t.value;
+      else if (t.name === "charms") state.charms = +t.value;
       else return;
       render();
     });
