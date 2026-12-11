@@ -677,18 +677,17 @@
     }
 
     const HK = new Set([
-      "1:6", "1:7", "1:9", "1:10",
-      "2:6", "2:7", "2:8", "2:9", "2:10",
-      "3:7", "3:8", "3:9", "3:10",
-      "4:7", "4:8",
-      "5:4"
+      "1:6", "1:7", "1:10", "1:11",
+      "2:5", "2:6", "2:7", "2:8", "2:9", "2:10", "2:11",
+      "3:5", "3:6", "3:7", "3:8", "3:9", "3:10",
+      "4:6", "4:7", "4:8"
     ]);
 
     const HS = {
-      black: { f: "rgba(38,38,44,.95)", s: "#73737d", d: "#0c0c0e" },
-      clear: { f: "rgba(255,255,255,.58)", s: "rgba(155,145,175,.92)", d: "rgba(110,110,125,.42)" },
-      red: { f: "rgba(224,36,58,.94)", s: "#9c1020", d: "#6d0a15" },
-      pink: { f: "rgba(246,181,204,.94)", s: "#d58aa8", d: "#b86a8a" }
+      black: { f: "rgba(38,38,44,.94)", s: "#6a6a74", d: "#0c0c0e" },
+      clear: { f: "rgba(255,255,255,.55)", s: "rgba(110,100,125,.85)", d: "rgba(120,120,135,.4)" },
+      red: { f: "rgba(224,36,58,.92)", s: "#9c1020", d: "#6d0a15" },
+      pink: { f: "rgba(246,181,204,.92)", s: "#d58aa8", d: "#b86a8a" }
     };
 
     const CP = {
@@ -716,10 +715,10 @@
 
     function heartKey(kx, y, kww, U, kind) {
       const h = HS[kind];
-      let s = `<rect x="${kx}" y="${y + 3}" width="${kww}" height="${U - 4}" rx="6" fill="${h.d}"/>`;
-      s += `<rect x="${kx}" y="${y + 1}" width="${kww}" height="${U - 5}" rx="6" fill="${h.f}" stroke="${h.s}" stroke-width="1.15"/>`;
-      s += `<rect x="${kx + 5}" y="${y + 5}" width="${kww - 10}" height="${U - 13}" rx="3.5" fill="none" stroke="rgba(255,255,255,${kind === "clear" ? 0.8 : 0.35})" stroke-width="1"/>`;
-      s += `<path d="M${kx + 5} ${y + 4.5} H${kx + 12}" stroke="rgba(255,255,255,.8)" stroke-width="1.6" stroke-linecap="round"/>`;
+      let s = `<rect x="${kx}" y="${y + 3}" width="${kww}" height="${U - 4}" rx="5" fill="${h.d}"/>`;
+      s += `<rect x="${kx}" y="${y + 1}" width="${kww}" height="${U - 5}" rx="5" fill="${h.f}" stroke="${h.s}" stroke-width="1"/>`;
+      s += `<rect x="${kx + 6}" y="${y + 6}" width="${kww - 12}" height="${U - 15}" rx="3" fill="none" stroke="rgba(255,255,255,${kind === "clear" ? 0.7 : 0.28})" stroke-width="1"/>`;
+      s += `<path d="M${kx + 5} ${y + 4.5} H${kx + 13}" stroke="rgba(255,255,255,.75)" stroke-width="1.6" stroke-linecap="round"/>`;
       return s;
     }
 
