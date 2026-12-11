@@ -463,7 +463,7 @@
         <div class="stage" id="stage"></div>
         <div class="stage-total">
           <span>الإجمالي</span>
-          <b id="stageTotal">380 ر.س</b>
+          <b id="stageTotal">250 ر.س</b>
         </div>
         <p class="stage-note">المعاينة رسمة تقريبية، والمنتج الحقيقي ممكن يختلف شكله شوي.</p>
       </div>
@@ -525,7 +525,7 @@
           <ul class="lines" id="lines"></ul>
           <div class="total">
             <span>الإجمالي</span>
-            <b id="total">380 ر.س</b>
+            <b id="total">250 ر.س</b>
           </div>
           <textarea id="ordertext" readonly aria-label="نص الطلب"></textarea>
           <div class="actions">
@@ -550,8 +550,8 @@
     ];
 
     const BOARDS = [
-      { name: "أبيض", desc: "مع بنفسجي وأزرق فاتح", base: 320, body: "#efecf1", chips: ["#f6f4f8", "#b4a2d4", "#c6d8ec"] },
-      { name: "أسود", desc: "مع رمادي وأصفر", base: 350, body: "#17171b", chips: ["#d9d7d1", "#6f6f74", "#f0c030"] }
+      { name: "أبيض", desc: "مع بنفسجي وأزرق فاتح", base: 250, body: "#efecf1", chips: ["#f6f4f8", "#b4a2d4", "#c6d8ec"] },
+      { name: "أسود", desc: "مع رمادي وأصفر", base: 290, body: "#17171b", chips: ["#d9d7d1", "#6f6f74", "#f0c030"] }
     ];
 
     const CAPS = [
@@ -561,23 +561,23 @@
     ];
 
     const HEART = [
-      { name: "بدون", key: "none", bg: NONE_BG },
-      { name: "أسود", key: "black", bg: "#1a1a1d" },
-      { name: "شفاف", key: "clear", bg: "repeating-conic-gradient(#d9d2d8 0 25%, #ffffff 0 50%) 50% / 10px 10px" },
-      { name: "أحمر", key: "red", bg: "#e0243a" },
-      { name: "وردي", key: "pink", bg: "#f6b5cc" }
+      { name: "بدون", key: "none", p: 0, bg: NONE_BG },
+      { name: "أسود", key: "black", p: 15, bg: "#1a1a1d" },
+      { name: "شفاف", key: "clear", p: 15, bg: "repeating-conic-gradient(#d9d2d8 0 25%, #ffffff 0 50%) 50% / 10px 10px" },
+      { name: "أحمر", key: "red", p: 15, bg: "#e0243a" },
+      { name: "وردي", key: "pink", p: 15, bg: "#f6b5cc" }
     ];
 
     const CORNER = [
-      { name: "بدون", key: "none", bg: NONE_BG },
-      { name: "فضي", key: "silver", bg: "linear-gradient(135deg,#f4f6f8,#a9b2ba)" },
-      { name: "أسود", key: "black", bg: "linear-gradient(135deg,#3a3a3f,#0e0e10)" },
-      { name: "ذهبي", key: "gold", bg: "linear-gradient(135deg,#f6dc8a,#b8892b)" }
+      { name: "بدون", key: "none", p: 0, bg: NONE_BG },
+      { name: "فضي", key: "silver", p: 10, bg: "linear-gradient(135deg,#f4f6f8,#a9b2ba)" },
+      { name: "أسود", key: "black", p: 10, bg: "linear-gradient(135deg,#3a3a3f,#0e0e10)" },
+      { name: "ذهبي", key: "gold", p: 10, bg: "linear-gradient(135deg,#f6dc8a,#b8892b)" }
     ];
 
     const SWORD = [
-      { name: "بدون", key: "none", bg: NONE_BG },
-      { name: "فضي", key: "silver", bg: "linear-gradient(135deg,#f4f6f8,#a9b2ba)" }
+      { name: "بدون", key: "none", p: 0, bg: NONE_BG },
+      { name: "فضي", key: "silver", p: 5, bg: "linear-gradient(135deg,#f4f6f8,#a9b2ba)" }
     ];
 
     const state = { model: 0, board: 0, caps: 0, heart: 0, corner: 0, sword: 0 };
@@ -629,6 +629,7 @@
           <span class="card">
             <span class="dot ${h.key === "none" ? "none" : ""}" style="background:${h.bg}"></span>
             <span class="t">${h.name}</span>
+            <span class="p">${h.p ? "+ " + fmt(h.p) : "مشمول"}</span>
           </span>
         </label>`).join("");
     }
@@ -792,9 +793,9 @@
       const board = BOARDS[state.board], caps = CAPS[state.caps], heart = HEART[state.heart], corner = CORNER[state.corner], model = MODELS[state.model], sw = SWORD[state.sword];
       const lines = [["AJAZZ AK820 " + model.label + "، كيبورد " + board.name, boardPrice(state.board)]];
       if (state.caps) lines.push(["كي كابس " + caps.name, caps.p]);
-      if (state.heart) lines.push(["كي كابس القلب " + heart.name, 0]);
-      if (state.corner) lines.push(["زينة الزوايا " + corner.name, 0]);
-      if (state.sword) lines.push(["سيف السبيس بار " + sw.name, 0]);
+      if (state.heart) lines.push(["كي كابس القلب " + heart.name, heart.p]);
+      if (state.corner) lines.push(["زينة الزوايا " + corner.name, corner.p]);
+      if (state.sword) lines.push(["سيف السبيس بار " + sw.name, sw.p]);
       const total = lines.reduce((a, l) => a + l[1], 0);
       return { board, caps, heart, corner, model, sw, lines, total };
     }
