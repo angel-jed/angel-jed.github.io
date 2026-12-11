@@ -519,8 +519,8 @@
         </fieldset>
 
         <fieldset>
-          <legend>الشارمز على الأطراف</legend>
-          <p class="hint">زيادة شارمز موزعة على أطراف الكيبورد (10 حبات بـ 5 ريال، أو 20 حبة بـ 10 ريال).</p>
+          <legend>شارمز الكي كابس</legend>
+          <p class="hint">شارمز معدنية قوطية مثبّتة مباشرة على الكي كابس (10 حبات بـ 5 ريال، أو 20 حبة بـ 10 ريال).</p>
           <div class="opts" id="o-charms"></div>
         </fieldset>
 
@@ -607,9 +607,9 @@
     ];
 
     const CHARMS = [
-      { name: "بدون زيادة", count: 0, p: 0, desc: "بدون شارمز إضافية على الأطراف" },
-      { name: "10 حبات", count: 10, p: 5, desc: "موزعة على الأطراف العلوية والسفلية" },
-      { name: "20 حبة", count: 20, p: 10, desc: "توزيع كامل على أطراف الكيبورد" }
+      { name: "بدون زيادة", count: 0, p: 0, desc: "بدون شارمز إضافية على الكي كابس" },
+      { name: "10 حبات", count: 10, p: 5, desc: "شارمز موزعة على كي كابس الأطراف والزوايا" },
+      { name: "20 حبة", count: 20, p: 10, desc: "توزيع أوسع من الشارمز على كي كابس الكيبورد" }
     ];
 
     const state = { model: 0, board: 0, caps: 0, heart: 0, corner: 0, sword: 0, charms: 0 };
@@ -823,52 +823,57 @@
       `;
     }
 
-    function charmIcon(x, y, idx) {
-      const isPink = idx % 3 === 1;
-      const fill = isPink ? "#f5bfd5" : "#d8dfe6";
-      const stroke = isPink ? "#b86b8b" : "#626b74";
-      const shape = idx % 4;
-      if (shape === 0) {
-        return `<g transform="translate(${x},${y})">
-          <circle cx="0" cy="-5.5" r="1.7" fill="none" stroke="${stroke}" stroke-width="1"/>
-          <path d="M0 -3.5 C3 -2 4.5 1 0 5.5 C-4.5 1 -3 -2 0 -3.5 Z" fill="${fill}" stroke="${stroke}" stroke-width="0.9"/>
+    const CHARM_KEYS_10 = new Set([
+      "0:0", "0:14",
+      "1:0", "1:13", "1:14",
+      "2:15",
+      "3:0", "3:15",
+      "4:14",
+      "5:9"
+    ]);
+
+    const CHARM_KEYS_20 = new Set([
+      "0:0", "0:1", "0:13", "0:14",
+      "1:0", "1:1", "1:12", "1:13", "1:14",
+      "2:0", "2:14", "2:15",
+      "3:0", "3:14", "3:15",
+      "4:0", "4:13", "4:14",
+      "5:0", "5:9"
+    ]);
+
+    function keyCharmSvg(cx, cy, idx) {
+      const f = "#d8dfe6";
+      const s = "#535c66";
+      const hi = "#ffffff";
+      const type = idx % 4;
+      if (type === 0) {
+        return `<g transform="translate(${cx},${cy})">
+          <path d="M-9 -1 C-6 -5 -3 -3 -2 -1 C-3 1 -6 3 -9 -1 Z" fill="${f}" stroke="${s}" stroke-width="0.8"/>
+          <path d="M9 -1 C6 -5 3 -3 2 -1 C3 1 6 3 9 -1 Z" fill="${f}" stroke="${s}" stroke-width="0.8"/>
+          <path d="M0 -5.5 C3.8 -5.5 5.2 -1.5 0 5.5 C-5.2 -1.5 -3.8 -5.5 0 -5.5 Z" fill="${f}" stroke="${s}" stroke-width="0.9"/>
+          <path d="M-0.8 -1.8 H0.8 V1.4 H-0.8 Z" fill="${s}"/>
+          <circle cx="0" cy="-2.2" r="1.3" fill="${s}"/>
         </g>`;
       }
-      if (shape === 1) {
-        return `<g transform="translate(${x},${y})">
-          <path d="M0 -5.5 L1.6 -1.6 L5.5 0 L1.6 1.6 L0 5.5 L-1.6 1.6 L-5.5 0 L-1.6 -1.6 Z" fill="${fill}" stroke="${stroke}" stroke-width="0.9"/>
+      if (type === 1) {
+        return `<g transform="translate(${cx},${cy})">
+          <path d="M0 -6.5 C3 -3 7 -4 8.5 -1 C5 0 4 1.5 7.5 4.5 C3.5 4 2 2.5 1.2 6.5 L0 2.5 L-1.2 6.5 C-2 2.5 -3.5 4 -7.5 4.5 C-4 1.5 -5 0 -8.5 -1 C-7 -4 -3 -3 0 -6.5 Z" fill="${f}" stroke="${s}" stroke-width="0.85"/>
+          <circle cx="0" cy="-0.5" r="1.4" fill="${hi}" stroke="${s}" stroke-width="0.6"/>
         </g>`;
       }
-      if (shape === 2) {
-        return `<g transform="translate(${x},${y})">
-          <path d="M-5 -2.5 C-2 -5 -1 0 0 0 C1 0 2 -5 5 -2.5 C3 0 3 0 5 2.5 C2 5 1 0 0 0 C-1 0 -2 5 -5 2.5 C-3 0 -3 0 -5 -2.5 Z" fill="${fill}" stroke="${stroke}" stroke-width="0.9"/>
-          <circle cx="0" cy="0" r="1.3" fill="${stroke}"/>
+      if (type === 2) {
+        return `<g transform="translate(${cx},${cy})">
+          <line x1="0" y1="-7" x2="0" y2="7" stroke="${s}" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="0" y1="-7" x2="0" y2="7" stroke="${f}" stroke-width="0.9" stroke-linecap="round"/>
+          <line x1="-5" y1="-2.5" x2="5" y2="-2.5" stroke="${s}" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="-5" y1="-2.5" x2="5" y2="-2.5" stroke="${f}" stroke-width="0.9" stroke-linecap="round"/>
+          <circle cx="0" cy="-7.8" r="1.4" fill="none" stroke="${f}" stroke-width="0.9"/>
         </g>`;
       }
-      return `<g transform="translate(${x},${y})">
-        <path d="M-1.2 -5 H1.2 V-1.2 H5 V1.2 H1.2 V5 H-1.2 V1.2 H-5 V-1.2 H-1.2 Z" fill="${fill}" stroke="${stroke}" stroke-width="0.85"/>
+      return `<g transform="translate(${cx},${cy})">
+        <path d="M-6 -2 C-2 -6 -1 0 0 0 C1 0 2 -6 6 -2 C3.5 0 3.5 0 6 2 C2 6 1 0 0 0 C-1 0 -2 6 -6 2 C-3.5 0 -3.5 0 -6 -2 Z" fill="${f}" stroke="${s}" stroke-width="0.85"/>
+        <circle cx="0" cy="0" r="1.4" fill="${s}"/>
       </g>`;
-    }
-
-    function charmsLayer(caseW, caseH, PAD, count) {
-      if (!count) return "";
-      const pts = [];
-      const topXs = [72, 126, 180, 234, 288, 342, 396, 450, 504];
-      const botXs = [84, 146, 208, 270, 332, 394, 456, 512];
-      const leftYs = [62, 108, 154, 196];
-      const rightYs = [62, 108, 154, 196];
-
-      if (count === 10) {
-        [topXs[1], topXs[3], topXs[5], topXs[7]].forEach((x) => pts.push([x, 10]));
-        [botXs[1], botXs[3], botXs[5], botXs[7]].forEach((x) => pts.push([x, caseH - 10]));
-        pts.push([10, 96], [caseW - 10, 142]);
-      } else {
-        topXs.forEach((x) => pts.push([x, 10]));
-        botXs.forEach((x) => pts.push([x, caseH - 10]));
-        pts.push([10, leftYs[1]], [10, leftYs[2]], [caseW - 10, rightYs[1]], [caseW - 10, rightYs[2]]);
-      }
-
-      return `<g>${pts.slice(0, count).map((p, i) => charmIcon(p[0], p[1], i)).join("")}</g>`;
     }
 
     function heartKey(kx, y, kww, U, kind) {
@@ -891,6 +896,8 @@
       const board = BOARDS[state.board], heart = HEART[state.heart], corner = CORNER[state.corner], model = MODELS[state.model], sw = SWORD[state.sword], ch = CHARMS[state.charms];
       const caseW = cols * U + PAD * 2, caseH = nrows * U + PAD * 2;
       const W = caseW + M * 2, H = caseH + M * 2;
+      const activeCharmSet = ch.count === 10 ? CHARM_KEYS_10 : (ch.count === 20 ? CHARM_KEYS_20 : null);
+      let charmIdx = 0;
 
       let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="معاينة الكيبورد: ${model.label}، كيبورد ${board.name}">`;
       s += `<defs><linearGradient id="gSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset="1" stop-color="#a9b2ba"/></linearGradient></defs>`;
@@ -905,6 +912,7 @@
           const kw = it.w * U;
           if (it.t === "g") { x += kw; return; }
           const kx = x + 1.5, kww = kw - 3;
+          const coord = r + ":" + idx;
           if (it.t === "knob") {
             const cx = x + kw / 2, cy = y + U / 2;
             s += `<circle cx="${cx}" cy="${cy + 1.5}" r="14.5" fill="#6d747b"/><circle cx="${cx}" cy="${cy}" r="14" fill="url(#gSilver)" stroke="#8a929a" stroke-width=".8"/><circle cx="${cx}" cy="${cy}" r="9" fill="none" stroke="#b9c0c7" stroke-width="1"/><line x1="${cx}" y1="${cy - 11}" x2="${cx}" y2="${cy - 5}" stroke="#7b838b" stroke-width="1.6" stroke-linecap="round"/>`;
@@ -918,7 +926,7 @@
             }
             x += kw; return;
           }
-          if (state.heart !== 0 && HK.has(r + ":" + idx)) {
+          if (state.heart !== 0 && HK.has(coord)) {
             s += heartKey(kx, y, kww, U, heart.key);
             x += kw; return;
           }
@@ -932,11 +940,12 @@
             if (single) s += `<text x="${kx + kww / 2}" y="${y + 20}" text-anchor="middle" font-family="IBM Plex Sans Arabic,system-ui,sans-serif" font-size="${arrow ? 13 : 11}" fill="${st.i}">${it.l}</text>`;
             else s += `<text x="${kx + 4}" y="${y + 14}" font-family="ui-monospace,Menlo,monospace" font-size="7.5" fill="${st.i}">${it.l}</text>`;
           }
+          if (activeCharmSet && activeCharmSet.has(coord)) {
+            s += keyCharmSvg(kx + kww / 2, y + 1 + (U - 5) / 2, charmIdx++);
+          }
           x += kw;
         });
       });
-
-      s += charmsLayer(caseW, caseH, PAD, ch.count);
 
       if (corner.key !== "none") {
         const cc = CP[corner.key];
@@ -956,7 +965,7 @@
       if (state.heart) lines.push(["كي كابس القلب " + heart.name, heart.p]);
       if (state.corner) lines.push(["زينة الزوايا " + corner.name, corner.p]);
       if (state.sword) lines.push(["سيف السبيس بار (" + sw.name + ")", sw.p]);
-      if (state.charms) lines.push(["شارمز الأطراف (" + ch.name + ")", ch.p]);
+      if (state.charms) lines.push(["شارمز الكي كابس (" + ch.name + ")", ch.p]);
       const total = lines.reduce((a, l) => a + l[1], 0);
       return { board, caps, heart, corner, model, sw, ch, lines, total };
     }
@@ -972,7 +981,7 @@
         "كي كابس القلب: " + c.heart.name,
         "زينة الزوايا: " + c.corner.name,
         "سيف السبيس بار: " + c.sw.name,
-        "شارمز الأطراف: " + c.ch.name,
+        "شارمز الكي كابس: " + c.ch.name,
         "",
         "الإجمالي: " + fmt(c.total),
         "الاسم: " + (name || "—"),
